@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 4%;
+    --foreground: 200 20% 92%;
+
+    --card: 220 18% 8%;
+    --card-foreground: 200 20% 92%;
+
+    --popover: 220 18% 8%;
+    --popover-foreground: 200 20% 92%;
+
+    --primary: 185 80% 55%;
+    --primary-foreground: 220 20% 4%;
+
+    --secondary: 42 90% 55%;
+    --secondary-foreground: 220 20% 4%;
+
+    --muted: 220 15% 14%;
+    --muted-foreground: 200 10% 55%;
+
+    --accent: 280 70% 60%;
+    --accent-foreground: 200 20% 95%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 200 15% 18%;
+    --input: 200 15% 18%;
+    --ring: 185 80% 55%;
+
+    --radius: 0.75rem;
+
+    --neon-glow: 185 80% 55%;
+    --gold-glow: 42 90% 55%;
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--neon-glow) / 0.6), 0 0 40px hsl(var(--neon-glow) / 0.3);
+  }
+  .text-glow-gold {
+    text-shadow: 0 0 20px hsl(var(--gold-glow) / 0.6), 0 0 40px hsl(var(--gold-glow) / 0.3);
+  }
+  .border-glow {
+    box-shadow: 0 0 15px hsl(var(--neon-glow) / 0.3), inset 0 0 15px hsl(var(--neon-glow) / 0.05);
+  }
+  .border-glow-gold {
+    box-shadow: 0 0 15px hsl(var(--gold-glow) / 0.3), inset 0 0 15px hsl(var(--gold-glow) / 0.05);
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+  }
+  .neon-line {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary)), transparent);
+  }
+  .glass {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+  .photo-frame {
+    border: 2px solid hsl(var(--primary) / 0.4);
+    box-shadow: 0 0 30px hsl(var(--neon-glow) / 0.15), 0 8px 32px hsl(220 20% 4% / 0.5);
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 3px;
+}
+
+/* Particle canvas background */
+.particle-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
